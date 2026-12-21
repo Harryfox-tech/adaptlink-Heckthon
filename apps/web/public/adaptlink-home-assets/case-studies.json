@@ -1,0 +1,341 @@
+[
+  {
+    "slug": "education",
+    "project": "产教适配",
+    "subtitle": "用真实岗位需求诊断培养方案",
+    "company": "AdaptLink",
+    "type": "高校与企业",
+    "year": "2026",
+    "order": 1,
+    "accent": "#709df8",
+    "sections": [
+      {
+        "type": "hero",
+        "src": "/adaptlink-home-assets/work/education.webp",
+        "alt": "产教适配",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "type": "intro",
+        "summary": "高校上传专业培养方案，系统将课程内容与企业岗位技能放到同一个分析范围，定位培养方向和技能要求之间的差距。",
+        "role": "高校核对课程、毕业要求和学时结构。企业提供岗位描述与技能要求，查看同一范围的用人需求。",
+        "team": "高校与企业",
+        "deliverables": "课程证据、岗位需求、四年情景比较、可复算的研究简报"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "先对齐分析范围"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "选择专业、培养版本与岗位组，确认来源和数据口径。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "用证据核查建议"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "从课程要求、学时与岗位技能原句追溯结论，再比较调整方案的约束和风险。"
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/培养诊断.webp",
+        "alt": "培养诊断",
+        "caption": "培养诊断 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 1360,
+        "height": 1374
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/招聘总览.webp",
+        "alt": "招聘总览",
+        "caption": "招聘总览 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 1360,
+        "height": 1475
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "进入工作台"
+      },
+      {
+        "type": "text",
+        "html": true,
+        "text": "<div class=\"al-case-links\"><a href=\"/login?role=school&amp;next=/school/curriculum\">高校工作台</a><a href=\"/login?role=enterprise&amp;next=/enterprise/analytics\">企业产教适配</a></div>"
+      }
+    ],
+    "img": "/adaptlink-home-assets/work/education.webp"
+  },
+  {
+    "slug": "career",
+    "project": "从准备到投递",
+    "subtitle": "用简历与项目证据连接真实岗位",
+    "company": "AdaptLink",
+    "type": "学生与企业",
+    "year": "2026",
+    "order": 2,
+    "accent": "#709df8",
+    "sections": [
+      {
+        "type": "hero",
+        "src": "/adaptlink-home-assets/work/career.webp",
+        "alt": "从准备到投递",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "type": "intro",
+        "summary": "学生围绕实际在招岗位准备简历和求职名片，再经平台完成投递。企业在收到的投递范围内查阅候选人信息。",
+        "role": "学生决定简历改写和名片分享。企业通过收件箱查看收到的材料及授权内容。",
+        "team": "学生与企业",
+        "deliverables": "可编辑简历、求职名片、真实在招岗位、投递记录"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "把项目写清楚"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "突出目标岗位关心的行动、职责与可核实的结果。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "让合适的人看到"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "名片可展示技能和作品。学生开启分享后，收到投递的企业能在收件箱打开名片。"
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/求职名片.webp",
+        "alt": "求职名片",
+        "caption": "求职名片 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 1360,
+        "height": 996
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "进入工作台"
+      },
+      {
+        "type": "text",
+        "html": true,
+        "text": "<div class=\"al-case-links\"><a href=\"/login?role=student&amp;next=/student/recommendations\">学生发现岗位</a><a href=\"/login?role=enterprise&amp;next=/enterprise/applications\">企业投递收件箱</a></div>"
+      }
+    ],
+    "img": "/adaptlink-home-assets/work/career.webp"
+  },
+  {
+    "slug": "practice",
+    "project": "定制面试与训练",
+    "subtitle": "在多轮情境中作答，用原文复盘",
+    "company": "AdaptLink",
+    "type": "学生",
+    "year": "2026",
+    "order": 3,
+    "accent": "#709df8",
+    "sections": [
+      {
+        "type": "hero",
+        "src": "/adaptlink-home-assets/work/practice.webp",
+        "alt": "定制面试与训练",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "type": "intro",
+        "summary": "选择岗位、课程项目或自己的目标，生成匹配的情境。面试练习结合真实背景出题，再根据学生的回答追问。",
+        "role": "学生提交自己的判断和做法。系统以已作答的内容提供反馈，给出下一次可验证的练习方向。",
+        "team": "学生",
+        "deliverables": "定制四轮面试、综合评估、能力训练报告、可回查引文"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "带入自己的目标"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "面试填写目标岗位与背景。成长练习还可导入任务材料并确认提取的线索。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "把反馈变成下一步"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "完成后查看对岗位理解、证据、取舍和沟通的反馈，回到自己提交的原文。"
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/面试追问.webp",
+        "alt": "面试追问",
+        "caption": "面试追问 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 1360,
+        "height": 1198
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/综合评估.webp",
+        "alt": "综合评估",
+        "caption": "综合评估 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 978,
+        "height": 1800
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "进入工作台"
+      },
+      {
+        "type": "text",
+        "html": true,
+        "text": "<div class=\"al-case-links\"><a href=\"/login?role=student&amp;next=/student/simulators/job\">进入面试练习</a><a href=\"/login?role=student&amp;next=/student/simulators/lab\">进入能力训练室</a></div>"
+      }
+    ],
+    "img": "/adaptlink-home-assets/work/practice.webp"
+  },
+  {
+    "slug": "agent",
+    "project": "链仔操作助手",
+    "subtitle": "从自然语言目标推进到下一步",
+    "company": "AdaptLink",
+    "type": "学生、企业、高校",
+    "year": "2026",
+    "order": 4,
+    "accent": "#709df8",
+    "sections": [
+      {
+        "type": "hero",
+        "src": "/adaptlink-home-assets/work/agent.webp",
+        "alt": "链仔操作助手",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "type": "intro",
+        "summary": "链仔理解目标、拆解步骤，并在当前角色的权限范围内调用平台工具，帮助完成可操作任务。",
+        "role": "需要本人上传材料或独立作答时，链仔交还操作权。完成后可以继续推进，并查看已办步骤。",
+        "team": "学生、企业、高校",
+        "deliverables": "任务计划、练习草稿、操作入口、操作回执"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "先说你想完成什么"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "例如准备某个岗位。链仔可以查询岗位、带入练习方向并找到需要本人完成的环节。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "在任务里接着走"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "登录后可使用对应角色的真实功能。在首页可以先了解操作方式。"
+      },
+      {
+        "type": "image",
+        "src": "/adaptlink-home-assets/Sample-work/链仔对话.webp",
+        "alt": "链仔对话",
+        "caption": "链仔对话 · 平台功能示例",
+        "maxWidth": 1200,
+        "width": 884,
+        "height": 1779
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "进入工作台"
+      },
+      {
+        "type": "text",
+        "html": true,
+        "text": "<div class=\"al-case-links\"><a href=\"/login?role=student&amp;next=/student/assistant\">进入学生助手</a><a href=\"/login?role=enterprise&amp;next=/enterprise/dashboard\">进入企业工作台</a><a href=\"/login?role=school&amp;next=/school/dashboard\">进入高校工作台</a></div>"
+      }
+    ],
+    "img": "/adaptlink-home-assets/work/agent.webp"
+  },
+  {
+    "slug": "platform",
+    "project": "京才 AdaptLink",
+    "subtitle": "能力训练与产教协同平台",
+    "company": "AdaptLink",
+    "type": "学生、企业、高校",
+    "year": "2026",
+    "order": 5,
+    "accent": "#709df8",
+    "sections": [
+      {
+        "type": "hero",
+        "src": "/adaptlink-home-assets/work/platform.webp",
+        "alt": "京才 AdaptLink",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "type": "intro",
+        "summary": "AdaptLink 把学生练习、真实招聘需求、高校培养与实践连接起来。三类用户在各自的工作台完成操作。",
+        "role": "学生练习并整理能力依据，企业发布岗位并查看申请，高校开展实践项目和培养诊断。",
+        "team": "学生、企业、高校",
+        "deliverables": "链仔、情境模拟、能力训练、投递协作、培养分析"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "学生准备目标与证据"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "训练、简历和投递相互衔接，练习反馈可以查回原文。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "校企共享同一组需求语言"
+      },
+      {
+        "type": "text",
+        "html": false,
+        "text": "从岗位要求和课程证据定位差距，查看各自有权限的材料及分析。"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "进入工作台"
+      },
+      {
+        "type": "text",
+        "html": true,
+        "text": "<div class=\"al-case-links\"><a href=\"/login?role=student&amp;next=/student/dashboard\">学生端</a><a href=\"/login?role=enterprise&amp;next=/enterprise/dashboard\">企业端</a><a href=\"/login?role=school&amp;next=/school/dashboard\">高校端</a></div>"
+      }
+    ],
+    "img": "/adaptlink-home-assets/work/platform.webp"
+  }
+]

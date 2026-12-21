@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: Original AdaptLink connection sculpture. Geometry and materials authored in apps/web/components/home/connection-model.ts, exported to apps/web/public/models/connection-sculpture.glb with Three.js GLTFExporter, rendered from that model by apps/web/scripts/render-connection.py using Blender 4.2.0 Cycles CPU, 1400x1200 RGBA 48 samples, transparent film; encoded as WebP quality 92 with Pillow. Commercial references studied: LS Graphics Shaaapes Metal and Spline Resend case study. No reference pixels or third-party model files included. Not AI-generated.",
+  "createdAt": "2026-10-09T12:34:54.125Z"
+}

@@ -1,0 +1,38 @@
+.organization-workspace .planning-workbench { padding-top: 8px; }
+.organization-workspace .planning-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.organization-workspace .planning-heading > div { flex: 1 1 320px; }
+.organization-workspace .planning-form { padding: 20px 0 24px; border-bottom: 1px solid var(--org-line); }
+.organization-workspace .planning-goal { display: block; margin: 16px 0; font-size: 13px; }
+.organization-workspace .planning-goal textarea { display: block; width: 100%; min-height: 100px; resize: vertical; padding: 10px 12px; border: 1px solid var(--org-line-strong); border-radius: 6px; margin-top: 6px; font: inherit; line-height: 1.7; color: var(--org-ink); background: var(--org-surface); caret-color: var(--org-accent); }
+.organization-workspace .planning-goal textarea:focus-visible { outline: 2px solid var(--org-accent); outline-offset: 3px; }
+.organization-workspace .planning-submit { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.organization-workspace .planning-submit p { margin: 0; color: var(--org-ink-2); max-width: 70ch; font-size: 13px; }
+.organization-workspace .planning-submit button { flex-shrink: 0; }
+.organization-workspace .planning-result { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--org-line); }
+.organization-workspace .planning-progress { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-size: 13px; color: var(--org-ink-2); }
+.organization-workspace .planning-working-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--org-accent); animation: planning-pulse 1.4s ease-out infinite; }
+.organization-workspace .planning-iterations, .organization-workspace .planning-references { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.organization-workspace .planning-iterations [aria-pressed=true], .organization-workspace .planning-history [aria-pressed=true] { color: var(--org-accent); background: var(--org-accent-soft); border-color: var(--org-accent); }
+.organization-workspace .planning-summary { max-width: 74ch; white-space: pre-wrap; line-height: 1.8; margin: 14px 0 24px; }
+.organization-workspace .planning-history { display: grid; gap: 8px; margin-top: 12px; }
+.organization-workspace .planning-history button { width: 100%; justify-content: space-between; gap: 12px; }
+.organization-workspace .planning-history small { display: block; color: var(--org-ink-2); font-size: 12px; margin-top: 4px; }
+.organization-workspace .planning-download { display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 4px; color: var(--org-accent); }
+.organization-workspace .planning-comparison { margin: 20px 0; font-variant-numeric: tabular-nums; }
+.organization-workspace .planning-comparison > p { max-width: 74ch; color: var(--org-ink-2); font-size: 13px; }
+.organization-workspace .research-source-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; font-size: 13px; }
+.organization-workspace .curriculum-import-table caption { text-align: left; padding: 12px 0; color: var(--org-ink-2); }
+@media (max-width: 640px) {
+  .organization-workspace .curriculum-import-table :is(caption, tbody th) { display: block; width: 100%; text-align: left; }
+  .organization-workspace .curriculum-import-table td > .research-note { grid-column: 1 / -1; }
+}
+.organization-workspace .planning-comparison caption { text-align: left; padding: 12px 0; color: var(--org-ink); font-weight: 600; }
+.organization-workspace .planning-scenario-table caption { text-align: left; padding: 12px 0; color: var(--org-ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .organization-workspace .planning-scenario-table caption,
+  .organization-workspace .planning-scenario-table tbody th { display: block; width: 100%; }
+  .organization-workspace .planning-scenario-table tbody th { text-align: left; }
+}
+@keyframes planning-pulse { 0%,100% { opacity: 1; } 60% { opacity: .35; } }
+@media (max-width: 640px) { .organization-workspace .planning-form .research-filters > label:first-child { flex-basis: 100%; } .organization-workspace .planning-submit { align-items: stretch; flex-direction: column; } .organization-workspace .planning-submit button { justify-content: center; } .organization-workspace .planning-history button { align-items: flex-start; flex-direction: column; } .organization-workspace .planning-heading > div { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .organization-workspace .planning-working-dot { animation: none; } }

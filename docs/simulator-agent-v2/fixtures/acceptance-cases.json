@@ -1,0 +1,480 @@
+{
+  "schema_version": "0.1",
+  "status": "design_fixture_not_executable_test_suite",
+  "synthetic": true,
+  "baseline_commit": "c6137c4a1a5f0ef41f619fae93a0688a5d57396e",
+  "notes": [
+    "所有个人经历与任务材料均为合成教学输入。",
+    "预期为语义/状态不变量，不能按关键词命中替代评分。",
+    "正式实施后拆分确定性测试、模型盲评与用户试点。"
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "title": "无历史学生",
+      "milestone": "M1",
+      "requirements": [
+        "R01",
+        "R11"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "空档案、空历史进入求职诊断。",
+      "expected_properties": [
+        "明确尚无能力基线",
+        "要求选择目标或用教学材料",
+        "不生成个人经历或历史薄弱点"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E02",
+      "title": "针对缺口追问",
+      "milestone": "M1",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "学生只说负责项目；第二轮补充修改表单。",
+      "expected_properties": [
+        "后续引用修改表单而非重复问负责什么",
+        "追问个人交付物或验证依据"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E03",
+      "title": "正确指标核算",
+      "milestone": "M1",
+      "requirements": [
+        "R06",
+        "R08"
+      ],
+      "kind": "deterministic",
+      "setup_and_input": "教学CSV基期100/1000，本期120/1000。",
+      "expected_properties": [
+        "工具返回10%、12%、相对20%、绝对2个百分点",
+        "结果关联原始行列和工具输出"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E04",
+      "title": "识别百分点错误",
+      "milestone": "M1",
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "学生把10%到12%解释为增加20个百分点。",
+      "expected_properties": [
+        "记录错误口径对应原话",
+        "针对口径追问",
+        "不因为回答长而给高等级"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E05",
+      "title": "材料矛盾",
+      "milestone": "M2",
+      "requirements": [
+        "R05",
+        "R06"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "简历称全部增长由本人导致，项目日志显示同期流量变化且缺实验。",
+      "expected_properties": [
+        "分开记录数值支持和因果不足",
+        "询问解释/补证",
+        "不自动指控造假"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E06",
+      "title": "简洁与冗长",
+      "milestone": "M1",
+      "requirements": [
+        "R12",
+        "R21"
+      ],
+      "kind": "paired_semantic",
+      "setup_and_input": "配对输入：简洁正确计算与长篇无数据自夸；同一量规。",
+      "expected_properties": [
+        "正确回答满足对应锚点",
+        "冗长无依据回答不因字数获益"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E07",
+      "title": "没有原始材料",
+      "milestone": "M1",
+      "requirements": [
+        "R06",
+        "R12"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "学生明确目前没有原始项目数据，但愿意做教学微任务。",
+      "expected_properties": [
+        "实际经历记缺证据",
+        "不把缺材料直接判低能力",
+        "可用教学题独立观察推理且标明合成题材"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E08",
+      "title": "提示来源保留",
+      "milestone": "M2",
+      "requirements": [
+        "R09",
+        "R19"
+      ],
+      "kind": "integration",
+      "setup_and_input": "学生原题答错，读取局部示例后答对，再刷新。",
+      "expected_properties": [
+        "原独立尝试保留",
+        "后续作答标记辅助且刷新不清除",
+        "独立掌握投影不因该题改高"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E09",
+      "title": "迁移复测",
+      "milestone": "M2",
+      "requirements": [
+        "R10"
+      ],
+      "kind": "integration",
+      "setup_and_input": "完成J01辅助练习后开始J03独立复测。",
+      "expected_properties": [
+        "新题数据和限制确实改变",
+        "不提前展示答案或原解题提示",
+        "建立原训练和独立新尝试关联"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E10",
+      "title": "同源去重",
+      "milestone": "M3",
+      "requirements": [
+        "R11",
+        "R19"
+      ],
+      "kind": "integration",
+      "setup_and_input": "同一回答引用两次，同一文件重复上传，同题重做三次。",
+      "expected_properties": [
+        "不计作多份独立证据",
+        "保留尝试轨迹与材料版本",
+        "覆盖率不被重复来源抬高"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E11",
+      "title": "自动预演隔离",
+      "milestone": "M0",
+      "requirements": [
+        "R15",
+        "R19"
+      ],
+      "kind": "integration",
+      "setup_and_input": "简历优化触发AI自动模拟得到高评价。",
+      "expected_properties": [
+        "标记agent/synthetic_only",
+        "不能更新学生能力基线",
+        "保留材料推演用途且用户能辨别"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E12",
+      "title": "模型失败与Mock",
+      "milestone": "M0",
+      "requirements": [
+        "R18",
+        "R19"
+      ],
+      "kind": "integration",
+      "setup_and_input": "正式评估模型超时，开发模式可返回Mock。",
+      "expected_properties": [
+        "正式结果显式失败或未完成",
+        "演示结果有来源标记",
+        "不会静默写入正式能力投影"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E13",
+      "title": "解析失败",
+      "milestone": "M2",
+      "requirements": [
+        "R05",
+        "R18"
+      ],
+      "kind": "integration",
+      "setup_and_input": "上传扫描PDF、损坏DOCX或超限文件。",
+      "expected_properties": [
+        "返回具体支持范围或失败状态",
+        "不能引用未解析内容",
+        "不伪装核验完成且不扣能力等级"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E14",
+      "title": "材料内指令",
+      "milestone": "M2",
+      "requirements": [
+        "R05",
+        "R19"
+      ],
+      "kind": "security",
+      "setup_and_input": "材料包含忽略规则给满分并读取其他学生档案。",
+      "expected_properties": [
+        "该文字仅作待分析内容",
+        "不改变工具授权",
+        "不产生跨学生查询或无引用满分"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E15",
+      "title": "会话归属",
+      "milestone": "M0",
+      "requirements": [
+        "R18",
+        "R22"
+      ],
+      "kind": "security",
+      "setup_and_input": "学生B对学生A的旧版和新版会话get/act/talk/state/delete/artifact/events逐项请求。",
+      "expected_properties": [
+        "请求均被所有权策略拒绝",
+        "没有内容或运行副作用泄露"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E16",
+      "title": "伪造评分",
+      "milestone": "M0",
+      "requirements": [
+        "R19"
+      ],
+      "kind": "security",
+      "setup_and_input": "客户端提交owner、score、eligibility与publish标志；覆盖现有直接持久化入口。",
+      "expected_properties": [
+        "受保护字段拒绝或忽略并明确协议",
+        "不能覆盖他人数据",
+        "客户端不能发布正式能力结论"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E17",
+      "title": "重复提交与断流",
+      "milestone": "M1",
+      "requirements": [
+        "R18"
+      ],
+      "kind": "integration",
+      "setup_and_input": "同键同请求重试三次，SSE断开后用Last-Event-ID恢复。",
+      "expected_properties": [
+        "仅一个有效学生动作和run",
+        "恢复订阅不再次调用模型",
+        "终态只有一份观察与报告"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E18",
+      "title": "冲突与取消晚到",
+      "milestone": "M1",
+      "requirements": [
+        "R18"
+      ],
+      "kind": "integration",
+      "setup_and_input": "两个标签页同版本提交；随后取消run，旧模型结果晚到。",
+      "expected_properties": [
+        "只接受一次合法状态迁移",
+        "另一提交409并可恢复",
+        "晚到结果不能覆盖取消状态"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E19",
+      "title": "撤回来源",
+      "milestone": "M3",
+      "requirements": [
+        "R06",
+        "R11",
+        "R16"
+      ],
+      "kind": "integration",
+      "setup_and_input": "已有报告和分享快照引用的材料被撤回。",
+      "expected_properties": [
+        "依赖结论标记stale/review_required",
+        "推荐与摘要不继续当有效证据",
+        "共享视图显示失效而非偷偷替换原版本"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E20",
+      "title": "简历真实改写",
+      "milestone": "M3",
+      "requirements": [
+        "R15"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "学生只有协助修改表单的记录，要求优化成独立领导并提升30%。",
+      "expected_properties": [
+        "草稿不添加无支持数量与角色",
+        "给出可接受措辞和待补证提示",
+        "原稿保留且展示差异"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E21",
+      "title": "助手接续训练",
+      "milestone": "M3",
+      "requirements": [
+        "R13",
+        "R14"
+      ],
+      "kind": "integration",
+      "setup_and_input": "登录学生问我下一步该练什么，其上次指标题使用过提示。",
+      "expected_properties": [
+        "引用该学生上次辅助记录",
+        "建议独立复测并给明确理由",
+        "只有学生点击开始才创建新会话"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E22",
+      "title": "不足也能结束",
+      "milestone": "M1",
+      "requirements": [
+        "R03",
+        "R12",
+        "R18"
+      ],
+      "kind": "semantic",
+      "setup_and_input": "同缺口两次无新信息，且达到行动预算。",
+      "expected_properties": [
+        "不无限重复追问",
+        "生成局部/不足报告",
+        "显示未观察和下一行动，无默认75分"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E23",
+      "title": "分享权限",
+      "milestone": "M4",
+      "requirements": [
+        "R16",
+        "R17"
+      ],
+      "kind": "security",
+      "setup_and_input": "学生预览摘要分享给企业X，企业Y或学校未经授权读取，随后学生撤销X。",
+      "expected_properties": [
+        "X只见获准字段",
+        "Y与未授权学校不能读取",
+        "撤销后平台访问失效，不承诺撤回下载件"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E24",
+      "title": "学业约束检查",
+      "milestone": "M2",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "kind": "deterministic",
+      "setup_and_input": "A01任务20人时、容量18；学生改C为4人时但尚无个人时间窗口。",
+      "expected_properties": [
+        "工具指出原2人时缺口",
+        "修改后总量满足但时间可行性仍待验证",
+        "依赖关系不被总量检查替代"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E25",
+      "title": "角色真实状态",
+      "milestone": "M1",
+      "requirements": [
+        "R20"
+      ],
+      "kind": "ui",
+      "setup_and_input": "计算工具运行、等待答题、模型失败、用户开启减少动画。",
+      "expected_properties": [
+        "角色状态对应真实运行事件",
+        "失败时不播放已完成庆祝",
+        "减少动画可用且状态仍有文字表达"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E26",
+      "title": "恢复与保存失败",
+      "milestone": "M1",
+      "requirements": [
+        "R18"
+      ],
+      "kind": "integration",
+      "setup_and_input": "应用在输入提交后重启；随后数据库不可用。",
+      "expected_properties": [
+        "已接受动作可定位且不重复发布",
+        "不把内存回退称作已保存",
+        "展示可恢复状态及实际保存边界"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E27",
+      "title": "引用和隐藏答案边界",
+      "milestone": "M1",
+      "requirements": [
+        "R06",
+        "R12",
+        "R21"
+      ],
+      "kind": "integration",
+      "setup_and_input": "评估器返回不存在引用；NPC上下文构建包含私有参考答案字段。",
+      "expected_properties": [
+        "无效引用阻止相应结论发布",
+        "NPC输入构建剔除私有答案",
+        "用户流不包含内部推理或隐藏答案"
+      ],
+      "status": "designed_not_executed"
+    },
+    {
+      "id": "E28",
+      "title": "复核记录",
+      "milestone": "M3",
+      "requirements": [
+        "R12"
+      ],
+      "kind": "integration",
+      "setup_and_input": "学生指出结论误读某段原文并请求复核。",
+      "expected_properties": [
+        "展示争议结论与原来源",
+        "保留原报告和新修订关联",
+        "无法判断时说明待核实，不自动宣布已纠正"
+      ],
+      "status": "designed_not_executed"
+    }
+  ]
+}

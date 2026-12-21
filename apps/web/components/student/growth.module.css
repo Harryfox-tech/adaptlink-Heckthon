@@ -1,0 +1,24 @@
+.panel { border-top: 1px solid var(--student-line); margin-top: 24px; padding-top: 20px; }
+.panel h3, .row, .tabs, .actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.panel h3 {font-weight:650;font-size:18px}
+.row {justify-content:space-between}
+.tabs {margin:16px 0}
+.tabs button {border:1px solid var(--student-line);padding:7px 12px;border-radius:12px;font-size:14px;}
+.tabs button[aria-pressed=true] {background:#e9efff;color:#244ebe;border-color:#adc0fa}
+.muted,.panel p,.panel details,.note small {color:var(--student-muted);font-size:14px;line-height:1.8}
+.panel details {margin-top:10px}
+.panel summary {cursor:pointer;color:var(--student-blue)}
+.history {display:flex;align-items:flex-end;gap:8px;overflow:auto;padding:12px 4px;margin:12px 0;background:#f6f9ff;border-radius:12px}
+.history li {flex:1;min-width:62px;font-size:13px}
+.history a {display:grid;justify-items:center;gap:4px}
+.history span {background:#5278eb;border-radius:5px 5px 1px 1px;width:28px}
+.history a:hover span {background:#1c48c8}
+.note {border-top:1px solid var(--student-line);margin-top:14px;padding-top:14px;overflow-wrap:anywhere}
+.note p {white-space:pre-wrap}
+.actions {margin-top:10px;gap:16px;font-size:14px;color:#3056bf}
+.actions button:disabled {opacity:.55}
+.editor {display:grid;gap:12px;margin-top:16px}
+.editor textarea,.editor input[type=date] {border:1px solid #c2d0df;border-radius:10px;padding:9px;background:white;max-width:100%}
+.editor textarea {width:100%;display:block;margin-top:6px}
+.editor label {font-size:14px}
+.editor input[type=checkbox]{margin-right:7px}

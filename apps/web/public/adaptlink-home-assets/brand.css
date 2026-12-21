@@ -1,0 +1,99 @@
+.al-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.al-brand-lockup img { width: 24px; height: 24px; }
+.top-bar-logo .al-brand-lockup img { filter: none; }
+.al-brand-lockup .al-brand-name { display: inline; }
+.al-role-links { display: flex; align-items: center; gap: 13px; }
+.al-role-links a { color: inherit; font: 650 12px/1.25 system-ui, sans-serif; white-space: nowrap; text-decoration: none; padding: 7px 1px; }
+.al-role-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.al-role-links a:focus-visible, .dock-item[role="button"]:focus-visible, .al-case-links a:focus-visible {
+  outline: 2px solid #4d85fc;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.al-desktop-name {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  z-index: 0;
+  width: min(490px, calc(100% - 34px));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  color: #1c375f;
+}
+.al-desktop-name h1 { font: 740 clamp(40px, 6.1vw, 88px)/1.04 Satoshi, system-ui, sans-serif; margin: 0; letter-spacing: -.06em; }
+.al-desktop-name p { font: 550 clamp(12px, 1.35vw, 17px)/1.55 system-ui, sans-serif; color: #41607c; margin: 10px 0 0; letter-spacing: .06em; }
+html[data-theme="1992"] .al-desktop-name, html[data-theme="2077"] .al-desktop-name { color: #abdbea; }
+html[data-theme="1992"] .al-desktop-name p, html[data-theme="2077"] .al-desktop-name p { color: #8bbeca; }
+html[data-theme="1998"] .al-desktop-name { color: #402d57; }
+html[data-theme="2007"] .al-desktop-name { color: #f4f6ff; text-shadow: 0 3px 15px #251332; }
+html[data-theme="2007"] .al-desktop-name p { color: #f2eeff; }
+html[data-theme="1992"] .al-brand-lockup, html[data-theme="2077"] .al-brand-lockup { color: #baccdf; }
+.al-mobile-entry { display: none; }
+.al-case-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.al-case-links a { color: #f5f8ff; border: 1px solid #587a9b; border-radius: 10px; text-decoration: none; padding: 10px 16px; }
+.al-case-links a:hover { background: #193450; }
+#reelPlayer { display: block; width: 100%; height: 100%; object-fit: contain; }
+#reelCover { background: #071527 url('/adaptlink-home-assets/work/platform.webp') center/cover no-repeat; }
+@media (min-width: 769px) {
+  #win-showreel { max-width: min(calc(100vw - 24px), calc((100dvh - 184px) * 1.7778)); }
+}
+.book-intro-rating { letter-spacing: .03em; }
+.al-window-link { display: inline-flex; color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.al-chat-footer { padding: 4px 13px 8px; font: 500 11px/1.4 system-ui, sans-serif; color: inherit; opacity: .83; }
+.al-chat-footer a { color: inherit; text-underline-offset: 2px; }
+html[data-theme] .chat-bubble.al-linkzi-trigger,
+html[data-theme] .chat-bubble.al-linkzi-trigger:is(:hover, :active, [aria-expanded="true"]) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.al-linkzi-trigger:focus-visible { outline: 2px solid #4d85fc; outline-offset: 3px; }
+html[data-theme] .al-linkzi-trigger > .chat-avatar::before { content: none; }
+html[data-theme] .al-linkzi-trigger > .chat-avatar,
+html[data-theme] .al-linkzi-trigger:hover > .chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  transform: none;
+}
+.chat-bubble.al-linkzi-trigger .al-linkzi-avatar {
+  width: 100%;
+  height: 100%;
+  max-width: 52px;
+  max-height: 52px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px #153b4a35);
+  transition: transform 180ms ease;
+  animation: al-linkzi-idle 3.4s ease-in-out infinite;
+}
+.al-linkzi-trigger .chat-avatar[data-state="thinking"] .al-linkzi-avatar {
+  animation: al-linkzi-idle .9s steps(2, end) infinite;
+}
+.al-linkzi-trigger .chat-avatar[data-state="talking"] .al-linkzi-avatar {
+  animation: al-linkzi-idle .65s steps(2, end) infinite;
+}
+.al-linkzi-trigger:hover .al-linkzi-avatar { filter: drop-shadow(0 5px 6px #153b4a55); }
+@keyframes al-linkzi-idle { 50% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .chat-bubble.al-linkzi-trigger .al-linkzi-avatar { animation: none; } }
+@media (max-width: 768px) {
+  .al-desktop-name { top: 49%; }
+  .al-desktop-name h1 { font-size: clamp(36px, 12vw, 62px); }
+  .al-desktop-name p { font-size: 12px; }
+  .al-mobile-entry { display: flex; position: fixed; z-index: 26; justify-content: center; gap: clamp(9px, 3.2vw, 18px); left: 0; right: 0; bottom: calc(79px + env(safe-area-inset-bottom)); pointer-events: none; }
+  .al-mobile-entry a { pointer-events: auto; background: #fff; color: #193d72; border: 1px solid #d0e0f1; border-radius: 999px; padding: 9px 11px; }
+  body.mobile-app-open .al-mobile-entry { display: none; }
+}

@@ -1,0 +1,66 @@
+# Competition images are published manually and use isolated GHCR names.
+name: Publish hackathon Docker images
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_only:
+        description: Publish only the API image
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image owner (lowercase)
+        run: echo "OWNER_LC=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login "$REGISTRY" -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push API image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER_LC}/adaptlink-heckthon-api-v2"
+          docker build -f apps/api/Dockerfile \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "${IMAGE}:latest" -t "${IMAGE}:${{ github.sha }}" .
+          docker push "${IMAGE}:latest"
+          docker push "${IMAGE}:${{ github.sha }}"
+
+  build-web:
+    if: ${{ !inputs.api_only }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image owner (lowercase)
+        run: echo "OWNER_LC=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: Resolve NEXT_PUBLIC_API_BASE_URL
+        run: |
+          if [ -n "${{ vars.NEXT_PUBLIC_API_BASE_URL }}" ]; then
+            echo "NEXT_PUBLIC_API_BASE_URL=${{ vars.NEXT_PUBLIC_API_BASE_URL }}" >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8080/api/v1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login "$REGISTRY" -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push Web image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER_LC}/adaptlink-heckthon-web"
+          docker build -f apps/web/Dockerfile \
+            --build-arg "NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}" \
+            -t "${IMAGE}:latest" -t "${IMAGE}:${{ github.sha }}" .
+          docker push "${IMAGE}:latest"
+          docker push "${IMAGE}:${{ github.sha }}"

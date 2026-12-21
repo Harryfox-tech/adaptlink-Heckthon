@@ -1,0 +1,31 @@
+export type PlayerStrategy = "conservative" | "aggressive" | "random";
+
+export type ResumeOptimizeInput = {
+  studentId: string;
+  originalResume: string;
+  targetJob: string;
+  iterations?: number;
+  playerStrategy?: PlayerStrategy;
+  scoreTarget?: number;
+};
+
+export type ResumeOptimizeIteration = {
+  iteration: number;
+  overallScore: number;
+  weakDimensions: string[];
+  resumePreview: string;
+};
+
+export type ResumeOptimizeResult = {
+  optimizedResume: string;
+  originalScore: number | null;
+  finalScore: number | null;
+  proposedResume?: string;
+  evidenceChanges?: { before: string; after: string; reason: string; review: string }[];
+  requiresConfirmation?: boolean;
+  improvementHistory: ResumeOptimizeIteration[];
+  modificationLog: string[];
+  suggestedModifications: string[];
+  reasoningTrace: string[];
+  engine: string;
+};

@@ -1,0 +1,18 @@
+.mascot { overflow: visible; image-rendering: pixelated; transform-origin: 50% 82%; }
+.idle { animation: breathe 3.4s ease-in-out infinite; }
+.listening { transform: rotate(-4deg); }
+.thinking { animation: think 1.1s steps(2, end) infinite; }
+.working { animation: work 0.65s steps(2, end) infinite; }
+.waiting { animation: wait 2.4s ease-in-out infinite; }
+.success { animation: celebrate 0.55s steps(2, end) 2; }
+.error { transform: rotate(5deg); }
+.tail { transform-origin: 16px 27px; animation: tail 3.2s steps(2, end) infinite; }
+.eye { transform-origin: 30px 15px; animation: blink 5.8s steps(1, end) infinite; }
+@keyframes breathe { 50% { transform: translateY(-2px); } }
+@keyframes think { 50% { transform: translateY(-2px) rotate(-3deg); } }
+@keyframes work { 50% { transform: translateX(2px); } }
+@keyframes wait { 50% { transform: rotate(-4deg); } }
+@keyframes celebrate { 50% { transform: translateY(-5px) rotate(-5deg); } }
+@keyframes tail { 50% { transform: rotate(-8deg); } }
+@keyframes blink { 0%, 91%, 95%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.15); } }
+@media (prefers-reduced-motion: reduce) { .mascot, .tail, .eye { animation: none !important; transform: none !important; } }

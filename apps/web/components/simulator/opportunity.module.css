@@ -1,0 +1,22 @@
+.controls, .mark, .signals { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.mark { margin-right:auto; }
+.controls button, .mark button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-size:14px; font-weight:500; min-height:38px; padding:7px 13px;
+  background:#f4f6fa; color:#44516a; border:1px solid transparent; border-radius:12px;
+}
+.controls button:hover, .mark button:hover { border-color:#aec3fe; }
+.controls button[aria-pressed=true], .mark button[aria-pressed=true] { color:#214ac9; background:#eaf0ff; }
+.controls span { font-variant-numeric:tabular-nums; font-size:12px; }
+.mark button:disabled { opacity:.65; }
+.signals:not(:empty) { margin-top:16px; color:#3157be; font-size:13px; }
+.signals a { text-decoration:underline; text-underline-offset:4px; }
+.explain, .notice { font-size:14px; color:var(--student-muted); line-height:1.7; }
+.explain summary { cursor:pointer; }
+.explain p { margin:6px 0; }
+.notice { color:var(--student-blue); }
+@media (max-width:540px) {
+  .controls { gap:4px; }
+  .controls button { padding:6px 8px; font-size:12px; }
+  .mark { width:100%; }
+}

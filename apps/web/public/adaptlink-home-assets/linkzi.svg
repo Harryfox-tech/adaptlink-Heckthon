@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges">
+  <g id="linkzi">
+    <g id="linkzi-tail">
+      <path fill="#17364A" d="M4 20h12v3H4zM2 23h4v9H2zM4 32h13v3H4zM15 27h4v6h-4z" />
+      <path fill="#47BDAA" d="M5 22h10v2H5zM4 24h3v7H4zM6 32h10v2H6zM16 27h2v5h-2z" />
+      <path fill="#A8F0DA" d="M7 24h7v2H7zM6 26h2v4H6z" />
+    </g>
+    <g id="linkzi-body">
+      <path fill="#17364A" d="M14 14h18v2h3v4h3v5h-4v6h-3v3H15v-3h-3V18h2zM21 8h13v2h2v8H21z" />
+      <path fill="#267A78" d="M15 18h19v11h-3v3H16v-2h-2V20h1z" />
+      <path fill="#4DC9AD" d="M16 17h17v10h-2v3H17v-2h-2v-8h1z" />
+      <path fill="#A8F0DA" d="M17 17h11v3H17zM17 21h3v5h-3z" />
+      <path fill="#47BDAA" d="M23 10h11v8h2v4h-5v-2h-8z" />
+      <path fill="#A8F0DA" d="M24 10h8v2h-8zM33 17h3v3h-3z" />
+      <path fill="#315EE8" d="M20 24h2v-2h4v2h2v5h-2v-2h-4v2h-2z" />
+      <path fill="#A8F0DA" d="M22 24h4v1h-4z" />
+      <path fill="#17364A" d="M17 32h5v3h-5zM28 31h5v4h-5z" />
+      <path fill="#315EE8" d="M16 13h3v3h-3zM20 11h3v3h-3zM24 9h3v2h-3z" />
+      <path fill="#FBCB72" d="M17 13h2v2h-2zM21 11h2v2h-2zM25 9h2v2h-2z" />
+      <path fill="#17364A" d="M35 20h2v1h-2z" />
+    </g>
+    <g id="linkzi-eye">
+      <path fill="#F7FFFA" d="M28 13h5v5h-5z" />
+      <path fill="#17364A" d="M31 14h2v3h-2z" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1360 @@
+.workspace {
+  --desk-ink: #1d1d1f;
+  --desk-muted: #5c6370;
+  --desk-line: rgba(29, 29, 31, 0.1);
+  --desk-accent: #007aff;
+  --desk-surface: #fff;
+  --student-topbar-height: 36px;
+  --ios-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: var(--student-topbar-height);
+  background: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.workspace[data-student-desktop="true"] {
+  background: #172033;
+}
+
+/* Translucent macOS / iPadOS menu bar on desktop, crisp light bar on sub-pages */
+.workspace :global(.workspace-header[data-desktop-chrome]) {
+  height: var(--student-topbar-height);
+  background: rgba(248, 250, 255, 0.84);
+  border-color: rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome]) {
+  background: rgba(16, 20, 34, 0.34);
+  border-color: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+.workspace :global(.workspace-header[data-desktop-chrome] > div) {
+  height: 100%;
+  max-width: none;
+  padding: 0 18px;
+}
+.workspace :global(.workspace-header[data-desktop-chrome] a[aria-label="AdaptLink 首页"]) {
+  gap: 7px;
+  color: #1d1d1f;
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] a[aria-label="AdaptLink 首页"]) {
+  color: rgba(255, 255, 255, 0.95);
+}
+.workspace :global(.workspace-header[data-desktop-chrome] a[aria-label="AdaptLink 首页"] span) {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.workspace :global(.desktop-brand-image) {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+}
+.workspace :global(.workspace-header[data-desktop-chrome] summary) {
+  min-height: 26px;
+  padding-block: 2px;
+  font-size: 12px;
+}
+.workspace :global(.workspace-header[data-desktop-chrome] [class*="text-white"]:not(:where(.account-menu > div *))) {
+  color: #383244;
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] [class*="text-white"]),
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] summary),
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] a) {
+  color: rgba(255, 255, 255, 0.92);
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] summary) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] summary:hover) {
+  background: rgba(255, 255, 255, 0.18);
+}
+.workspace[data-student-desktop="true"] :global(.workspace-header[data-desktop-chrome] summary svg) {
+  color: rgba(255, 255, 255, 0.88);
+}
+.workspace :global(.desktop-clock) {
+  border-left: 1px solid rgba(29, 29, 31, 0.14);
+  padding-left: 12px;
+  color: #383244;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.workspace[data-student-desktop="true"] :global(.desktop-clock) {
+  border-left-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Main Desktop Canvas */
+.desktop {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 384px) minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+  min-height: calc(100dvh - var(--student-topbar-height));
+  padding: 40px max(32px, calc((100% - 1240px) / 2)) 128px;
+  color: #fff;
+}
+.desktop::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  /* Scenic View of Rocky Snowcapped Mountains under a Pink Sky, Marek Piwnicki, Pexels 20495916. */
+  background:
+    radial-gradient(120% 80% at 15% 0%, rgba(20, 22, 38, 0.34), transparent 58%),
+    radial-gradient(90% 80% at 88% 15%, rgba(18, 22, 38, 0.38), transparent 62%),
+    linear-gradient(180deg, rgba(16, 18, 32, 0.26) 0%, rgba(16, 18, 32, 0.04) 42%, rgba(12, 16, 30, 0.42) 100%),
+    url("/student-desktop/alpine-dusk.webp") center 50% / cover no-repeat #1a2438;
+}
+
+.desktopSidebar {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 384px);
+}
+
+.desktopName {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 0 2px;
+}
+.desktopName h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 12px rgba(10, 14, 28, 0.48);
+}
+
+/* Liquid Glass System — adapted from OpenGlass UI (MIT) & Puppertino (MIT).
+   Directional conic specular rim + inner lensing bloom + frosted backdrop. */
+.widget,
+.search,
+.dock,
+.appGroup {
+  position: relative;
+  --lg-tint: rgba(20, 24, 38, 0.38);
+  --lg-blur: 28px;
+  --lg-sat: 185%;
+  --lg-spec: rgba(255, 255, 255, 0.62);
+  --lg-spec-counter: rgba(255, 255, 255, 0.22);
+  --lg-edge: rgba(255, 255, 255, 0.14);
+  background: rgba(26, 31, 48, 0.84);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.16),
+    0 18px 42px -14px rgba(8, 12, 26, 0.52);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .widget,
+  .search,
+  .dock,
+  .appGroup {
+    background: var(--lg-tint);
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(0.96);
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(0.96);
+  }
+}
+
+.widget::after,
+.search::after,
+.dock::after,
+.appGroup::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 285deg,
+      transparent 0deg,
+      var(--lg-spec) 55deg,
+      transparent 115deg,
+      transparent 185deg,
+      var(--lg-spec-counter) 235deg,
+      transparent 295deg
+    ),
+    linear-gradient(var(--lg-edge), var(--lg-edge));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Spotlight Search Pill */
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px 0 13px;
+  --lg-blur: 22px;
+  --lg-tint: rgba(22, 26, 42, 0.42);
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.2s var(--ios-spring), background-color 0.2s var(--ios-ease);
+}
+.search:hover {
+  --lg-tint: rgba(34, 40, 62, 0.58);
+  transform: translateY(-1px);
+}
+.search:active {
+  transform: scale(0.97);
+}
+.searchKey {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* iOS Widget Stack */
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.widget {
+  min-width: 0;
+  border-radius: 26px;
+  color: #fff;
+}
+.widgetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.widgetTitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Calendar Widget — iOS signature red weekday & date pill */
+.calendarWidget {
+  --lg-tint: rgba(22, 24, 38, 0.44);
+}
+.focusWidget {
+  --lg-tint: rgba(26, 24, 40, 0.44);
+}
+.calendarWidget,
+.focusWidget {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  min-height: 176px;
+  padding: 15px 16px 14px;
+}
+.calendarWeekday {
+  color: #ff6961;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.calendarMonth {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.calendarDate {
+  display: flex;
+  align-items: center;
+}
+.calendarDate strong {
+  color: #fff;
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  line-height: 1.08;
+}
+.week li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.week li > span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+.week strong {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.week [aria-current="date"] > strong {
+  color: #fff;
+  background: #ff3b30;
+  box-shadow: 0 2px 8px rgba(255, 59, 48, 0.55);
+}
+
+/* Focus Timer Widget — Apple Clock amber ring */
+.focusLabel {
+  color: #ff9f0a;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.focusRing {
+  width: 26px;
+  height: 26px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.focusRingTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 4.5;
+}
+.focusRingFill {
+  fill: none;
+  stroke: #ff9f0a;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+.focusReadout {
+  display: flex;
+  align-items: center;
+}
+.focusTime {
+  color: #fff;
+  font-size: clamp(32px, 3.6vw, 40px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.focusControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.focusToggle,
+.focusReset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 159, 10, 0.22);
+  color: #ffd180;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s, transform 0.16s var(--ios-spring);
+}
+.focusToggle[data-running] {
+  background: #ff9f0a;
+  color: #1c1406;
+}
+.focusToggle:hover {
+  background: rgba(255, 159, 10, 0.36);
+}
+.focusToggle[data-running]:hover {
+  background: #ffb340;
+}
+.focusToggle:active,
+.focusReset:active {
+  transform: scale(0.94);
+}
+.focusReset {
+  min-width: 30px;
+  padding-inline: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+.focusReset:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Resume / Continue Widget */
+.resumeWidget {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  min-height: 68px;
+  padding: 11px 14px;
+  --lg-tint: rgba(22, 26, 42, 0.42);
+  transition: background-color 0.2s var(--ios-ease), transform 0.2s var(--ios-spring);
+}
+.resumeWidget:hover {
+  --lg-tint: rgba(34, 40, 62, 0.56);
+  transform: translateY(-2px);
+}
+.resumeWidget:active {
+  transform: scale(0.985);
+}
+.resumeWidget .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+.resumeMeta {
+  min-width: 0;
+}
+.resumeWidget strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.resumeChevron {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.84);
+}
+.widgetCaption {
+  display: block;
+  margin-bottom: 2px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Progress Summary Widget */
+.progressWidget {
+  grid-column: 1 / -1;
+  padding: 14px 16px 16px;
+  --lg-tint: rgba(20, 26, 42, 0.44);
+}
+.progressHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.progressLink {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  transition: background-color 0.16s, transform 0.16s var(--ios-spring);
+}
+.progressLink:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.06);
+}
+.progressMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.progressMetrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+  gap: 4px;
+  padding-inline: 11px;
+}
+.progressMetrics > div:first-child {
+  padding-left: 0;
+}
+.progressMetrics > div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.progressMetrics dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.progressMetrics dt a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.metricDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #0a84ff;
+}
+.progressMetrics > div[data-tone="green"] .metricDot {
+  background: #30d158;
+}
+.progressMetrics > div[data-tone="amber"] .metricDot {
+  background: #ff9f0a;
+}
+.progressMetrics dd {
+  color: #fff;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.progressWidget > p {
+  margin-top: 10px;
+}
+
+.reminders {
+  --student-line: rgba(255, 255, 255, 0.2);
+  --student-muted: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+}
+.reminders h2 {
+  font-size: 14px;
+}
+.reminders a,
+.reminders button {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+}
+.reminders a:hover,
+.reminders button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.reminders article p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Right Column — iPadOS App Library Glass Shelves */
+.apps {
+  justify-self: end;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 428px);
+}
+.appGroup {
+  --lg-tint: rgba(22, 26, 42, 0.28);
+  --lg-blur: 24px;
+  --lg-spec: rgba(255, 255, 255, 0.44);
+  --lg-spec-counter: rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 14px 16px 14px;
+}
+.appGroup h2 {
+  margin: 0 0 10px 4px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-shadow: 0 1px 6px rgba(10, 14, 28, 0.42);
+}
+.appItems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.appItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 94px;
+  padding: 6px 2px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(10, 14, 28, 0.65);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ios-ease);
+}
+.appItem:hover,
+.appItem:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+.appItem[data-hover] {
+  background: rgba(0, 122, 255, 0.42);
+  box-shadow: inset 0 0 0 1.5px rgba(190, 224, 255, 0.9);
+}
+.appItem .icon {
+  transition: transform 0.24s var(--ios-spring), box-shadow 0.24s var(--ios-ease);
+}
+.appItem:hover .icon,
+.appItem[data-hover] .icon {
+  transform: translateY(-3px) scale(1.06);
+}
+.appItem:active .icon {
+  transform: scale(0.92);
+}
+
+/* Apple iOS Squircle App Icons — rich system palettes, specular top edge, no cheap outline */
+.icon {
+  --tile-top: #5ac8fa;
+  --tile-mid: #0a84ff;
+  --tile-bot: #0055d4;
+  --tile-glow: rgba(10, 132, 255, 0.36);
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 0 0 auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 23%;
+  color: #0055d4;
+  background:
+    radial-gradient(115% 75% at 24% 0%, rgba(255, 255, 255, 0.34), transparent 60%),
+    linear-gradient(175deg, var(--tile-top) 0%, var(--tile-mid) 52%, var(--tile-bot) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.16),
+    0 6px 14px -3px rgba(8, 12, 26, 0.45),
+    0 2px 5px var(--tile-glow);
+  pointer-events: none;
+}
+.icon svg {
+  display: block;
+  width: 64%;
+  height: 64%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+}
+.icon[data-art="ability"] {
+  --tile-top: #da8fff;
+  --tile-mid: #af52de;
+  --tile-bot: #7b2cbf;
+  --tile-glow: rgba(175, 82, 222, 0.36);
+  color: #7b2cbf;
+}
+.icon[data-art="report"],
+.icon[data-art="card"] {
+  --tile-top: #64e6d2;
+  --tile-mid: #16b8a6;
+  --tile-bot: #0b7a75;
+  --tile-glow: rgba(22, 184, 166, 0.35);
+  color: #0b7a75;
+}
+.icon[data-art="publish"],
+.icon[data-art="growth"] {
+  --tile-top: #6ee787;
+  --tile-mid: #30d158;
+  --tile-bot: #19943c;
+  --tile-glow: rgba(48, 209, 88, 0.35);
+  color: #19943c;
+}
+.icon[data-art="courses"],
+.icon[data-art="interview"] {
+  --tile-top: #ffb340;
+  --tile-mid: #ff7a2f;
+  --tile-bot: #e6452e;
+  --tile-glow: rgba(255, 122, 47, 0.36);
+  color: #e6452e;
+}
+.icon[data-art="lab"] {
+  --tile-top: #8f8aff;
+  --tile-mid: #5e5ce6;
+  --tile-bot: #3d35b8;
+  --tile-glow: rgba(94, 92, 230, 0.38);
+  color: #3d35b8;
+}
+.icon[data-art="settings"] {
+  --tile-top: #a6b2c4;
+  --tile-mid: #758195;
+  --tile-bot: #465265;
+  --tile-glow: rgba(92, 112, 138, 0.35);
+  color: #59677b;
+}
+.icon[data-art="history"] {
+  --tile-top: #2c2c2e;
+  --tile-mid: #1c1c1e;
+  --tile-bot: #111113;
+  --tile-glow: rgba(0, 0, 0, 0.35);
+  color: #1c1c1e;
+}
+.icon[data-art="signals"],
+.icon[data-art="jobs"] {
+  --tile-top: #64d2ff;
+  --tile-mid: #1ea7d6;
+  --tile-bot: #0c6e9e;
+  --tile-glow: rgba(30, 167, 214, 0.36);
+  color: #0c6e9e;
+}
+.icon[data-art="assistant"] {
+  --tile-top: #b69eff;
+  --tile-mid: #7d67f5;
+  --tile-bot: #5239c9;
+  --tile-glow: rgba(125, 103, 245, 0.38);
+  color: #5239c9;
+}
+.icon[data-art="applications"] {
+  --tile-top: #6cb4ff;
+  --tile-mid: #0a84ff;
+  --tile-bot: #0052cc;
+  --tile-glow: rgba(10, 132, 255, 0.38);
+  color: #0052cc;
+}
+.icon[data-art="materials"] {
+  --tile-top: #ffd666;
+  --tile-mid: #ffaa2b;
+  --tile-bot: #e67e00;
+  --tile-glow: rgba(255, 170, 43, 0.38);
+  color: #b85d00;
+}
+
+/* Liquid Glass Dock — adapted from PuruVJ/macos-web (MIT) & OpenGlass UI (MIT) */
+.dock {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  max-width: calc(100vw - 156px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 64px;
+  padding: 6px 8px;
+  --lg-tint: rgba(22, 26, 42, 0.46);
+  --lg-blur: 32px;
+  --lg-sat: 190%;
+  --lg-spec: rgba(255, 255, 255, 0.68);
+  border-radius: 24px;
+  z-index: 25;
+}
+.dock[data-drop-active] {
+  --lg-tint: rgba(0, 122, 255, 0.56);
+  outline: 2px dashed rgba(196, 226, 255, 0.92);
+  outline-offset: 3px;
+}
+.pinnedItems {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 6px 2px;
+}
+.pinnedItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 48px;
+  border-radius: 12px;
+}
+.pinnedItem .icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  transform-origin: bottom center;
+  transform: translateY(calc((var(--dock-scale, 1) - 1) * -14px)) scale(var(--dock-scale, 1));
+  transition: transform 0.14s var(--ios-ease);
+}
+.pinnedItem:hover .dockTooltip,
+.pinnedItem:focus-visible .dockTooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.dockTooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(22, 26, 42, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s var(--ios-ease), transform 0.14s var(--ios-ease);
+}
+.dockActiveDot {
+  position: absolute;
+  bottom: -4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+.addShortcut {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s, transform 0.16s var(--ios-spring);
+}
+.pinnedItems + .addShortcut {
+  margin-left: 4px;
+  padding: 0;
+  border-radius: 14px;
+  position: relative;
+}
+.pinnedItems + .addShortcut::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.addShortcut:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.addShortcut:active {
+  transform: scale(0.94);
+}
+.shortcutNote {
+  color: var(--desk-muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.pinStatus {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--desk-accent);
+}
+
+.dragHint:not(:empty) {
+  position: fixed;
+  z-index: 26;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 78px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 26px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 24, 38, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  pointer-events: none;
+}
+
+.workspace :global([data-ui="agent-trigger"][title]) {
+  min-height: 56px;
+}
+.workspace[data-student-desktop="true"] :global([data-ui="agent-trigger"] svg) {
+  filter: drop-shadow(0 6px 12px rgba(8, 14, 30, 0.42));
+}
+
+/* Sub-page frame (non-desktop student routes) */
+.appFrame {
+  max-width: 1320px;
+  width: calc(100% - 40px);
+  margin: 14px auto 36px;
+}
+.pageNavigation {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--desk-accent);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.workspace .appMain {
+  max-width: none;
+  padding: 6px 0 24px;
+}
+
+/* iOS / macOS Frosted Spotlight & Sheet Dialog */
+.dialog {
+  padding: 0;
+  margin: auto;
+  overflow: visible;
+  width: min(520px, calc(100% - 24px));
+  max-height: min(740px, calc(100dvh - 30px));
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  background: rgba(248, 250, 255, 0.9);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  backdrop-filter: blur(40px) saturate(190%);
+  color: var(--desk-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 28px 72px rgba(10, 16, 36, 0.42);
+}
+.dialog[open] {
+  animation: window-open 220ms var(--ios-spring);
+}
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.dialog::backdrop {
+  background: rgba(12, 16, 28, 0.36);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.dialogBody {
+  overflow: auto;
+  max-height: inherit;
+  border-radius: inherit;
+}
+.dialogBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px 22px;
+  border-bottom: 1px solid var(--desk-line);
+}
+.dialogBar h2 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.dialogContent {
+  padding: 16px 20px 20px;
+}
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--desk-muted);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+.searchField:focus-within {
+  border-color: var(--desk-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+}
+.searchField input,
+.jobLabel input {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--desk-ink);
+  font-size: 15px;
+  outline: none;
+  padding: 7px 0;
+}
+.searchField input:focus,
+.searchField input:focus-visible,
+.jobLabel input:focus,
+.jobLabel input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.searchField input::placeholder,
+.jobLabel input::placeholder {
+  color: var(--desk-muted);
+}
+.dialogList {
+  max-height: 260px;
+  overflow: auto;
+  margin: 12px 0;
+  display: grid;
+  gap: 3px;
+}
+.dialogList :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  gap: 12px;
+  width: 100%;
+  color: var(--desk-ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color 0.14s;
+}
+.dialogList :is(a, button):hover,
+.dialogList button[aria-pressed="true"] {
+  background: rgba(0, 122, 255, 0.1);
+}
+.dialogList a > svg:last-child {
+  margin-left: auto;
+  color: var(--desk-muted);
+}
+.dialogList .icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.dialogList small {
+  display: block;
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.dialogList p {
+  padding: 10px 4px;
+  color: var(--desk-muted);
+  font-size: 13px;
+}
+.composeNote {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #0052cc;
+  background: rgba(0, 122, 255, 0.1);
+  font-size: 13px;
+}
+.composeNote svg {
+  flex: 0 0 auto;
+}
+.jobLabel {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.jobLabel input {
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 7px 12px;
+}
+.jobLabel input:focus {
+  border-color: var(--desk-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+}
+.resumeOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.resumeOption input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--desk-accent);
+  margin-top: 2px;
+}
+.resumeOption small {
+  display: block;
+  margin-top: 3px;
+  color: var(--desk-muted);
+  font-weight: 400;
+}
+.dialogActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+.dialogActions p {
+  font-size: 13px;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.iconButton,
+.secondary,
+.primary {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--desk-line);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 0.16s, transform 0.16s var(--ios-spring);
+}
+.iconButton {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 29, 31, 0.08);
+  color: var(--desk-ink);
+}
+.iconButton:hover {
+  background: rgba(29, 29, 31, 0.14);
+}
+.secondary:hover {
+  background: rgba(29, 29, 31, 0.06);
+}
+.primary {
+  border-color: transparent;
+  background: var(--desk-accent);
+  color: #fff;
+}
+.primary:hover {
+  background: #0066d6;
+}
+.primary:disabled {
+  background: rgba(29, 29, 31, 0.08);
+  color: rgba(29, 29, 31, 0.36);
+  cursor: not-allowed;
+}
+.error {
+  color: #d70015;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* Responsive Tablet & Mobile */
+@media (min-width: 761px) and (max-width: 960px) {
+  .desktop {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 20px;
+    padding-inline: 20px;
+  }
+  .apps {
+    width: min(100%, 380px);
+  }
+}
+
+@media (max-width: 960px) {
+  .pinnedItems {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pinnedItems::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px), (max-height: 700px) {
+  /* Keep every app above the fixed Dock, even in landscape. */
+  .desktop {
+    min-height: 0;
+    height: calc(100dvh - var(--student-topbar-height) - 80px - max(14px, env(safe-area-inset-bottom)));
+    align-content: start;
+    overflow-y: auto;
+    scroll-padding-block: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .desktop {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+    padding: 18px 14px 16px;
+  }
+  .desktop::before {
+    background:
+      linear-gradient(180deg, rgba(18, 20, 34, 0.36), rgba(16, 22, 38, 0.24) 48%, rgba(12, 16, 30, 0.48)),
+      url("/student-desktop/alpine-dusk.webp") 57% center / cover no-repeat #1a2438;
+  }
+  .desktopSidebar {
+    gap: 14px;
+    width: min(100%, 384px);
+  }
+  .desktopName h1 {
+    font-size: 22px;
+  }
+  .searchKey {
+    display: none;
+  }
+  .widgets {
+    gap: 10px;
+  }
+  .calendarWidget,
+  .focusWidget {
+    min-height: 152px;
+    padding: 13px 13px 11px;
+  }
+  .calendarDate strong {
+    font-size: 42px;
+  }
+  .resumeWidget {
+    min-height: 60px;
+    padding: 9px 12px;
+  }
+  .progressWidget {
+    padding: 12px 13px 13px;
+  }
+  .apps {
+    justify-self: center;
+    width: min(100%, 384px);
+    gap: 12px;
+  }
+  .appGroup {
+    padding: 12px 10px 10px;
+    border-radius: 22px;
+  }
+  .appItems {
+    gap: 4px;
+  }
+  .appItem {
+    min-height: 82px;
+    font-size: 11.5px;
+  }
+  .appItem .icon {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace :global(.desktop-clock) {
+    display: none;
+  }
+  .dock {
+    left: 14px;
+    transform: none;
+    max-width: calc(100vw - 88px);
+    border-radius: 24px;
+  }
+  .pinnedItems {
+    gap: 6px;
+    padding: 4px 2px 2px;
+  }
+  .pinnedItem {
+    width: 42px;
+    height: 44px;
+  }
+  .pinnedItem .icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .workspace[data-student-desktop="true"] :global([data-ui="agent-widget"]) {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 2px);
+  }
+  .workspace[data-student-desktop="true"] :global([data-ui="agent-panel"]) {
+    max-height: calc(100dvh - 150px);
+  }
+  .appFrame {
+    width: calc(100% - 24px);
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .widget,
+  .dock,
+  .search,
+  .appGroup {
+    background: #1e2336;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .dialog {
+    background: #f8f9fc;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop *,
+  .dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pinnedItem .icon {
+    transform: none !important;
+  }
+}

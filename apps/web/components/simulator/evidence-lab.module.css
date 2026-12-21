@@ -1,0 +1,75 @@
+.lab { color: #172d48; }
+.lab h2 { font-size: 1.2rem; font-weight: 650; margin-bottom: 1rem; }
+.lab h3 { font-weight: 650; margin-bottom: .6rem; }
+.lab p { line-height: 1.75; }
+.lab button:focus-visible, .lab a:focus-visible, .lab textarea:focus-visible, .lab select:focus-visible, .lab input:focus-visible, .lab summary:focus-visible { outline: 3px solid #2765d8; outline-offset: 3px; }
+.setup { background: white; padding: 2rem; border: 1px solid #dce5ef; border-radius: 16px; max-width: 860px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.fields label, .goal { display: grid; gap: .6rem; font-weight: 550; }
+.goal { margin: 1.5rem 0; }
+.fields select, .goal input, .composer textarea { width: 100%; min-width: 0; border: 1px solid #b7c8dc; border-radius: 8px; padding: .8rem; background: white; color: inherit; font-size: 1rem; }
+.setup > p { margin: 1.2rem 0; }
+.muted { color: #526980; font-size: .9rem; }
+.history { max-width: 860px; margin-top: 2rem; }
+.history > button { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; width: 100%; border-bottom: 1px solid #dce5ef; text-align: left; }
+.history > button span:last-child { display: flex; align-items: center; gap: .5rem; color: #245ac1; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(250px, 1fr); gap: 1.5rem; align-items: start; }
+.conversation { min-width: 0; background: white; border: 1px solid #dce5ef; border-radius: 16px; padding: 1.2rem; }
+.messages { display: grid; gap: 1.1rem; max-height: 570px; overflow-y: auto; padding: 1.2rem .35rem; }
+.message, .student { max-width: 92%; padding: 1rem; border-radius: 12px; background: #f2f6fb; overflow-wrap: anywhere; }
+.message strong, .student strong { display: block; margin-bottom: .3rem; font-size: .82rem; color: #526980; }
+.message p, .student p { white-space: pre-wrap; }
+.student { justify-self: end; background: #eaf1ff; }
+.materials { display: grid; gap: 1.5rem; min-width: 0; }
+.materials > div, .source { padding: 1.25rem; border: 1px solid #dce5ef; border-radius:12px; background:#fff; }
+.materials h2 { display: flex; align-items: center; gap: .5rem; }
+.materialText { white-space: pre-wrap; font-size: .94rem; }
+.materials details { margin: .8rem 0; }
+.materials summary { cursor: pointer; padding: .5rem 0; font-weight: 550; }
+.materials details p { margin-top: .5rem; color: #526980; font-size: .9rem; }
+.composer { border-top: 1px solid #dce5ef; padding-top: 1rem; }
+.modeSwitch { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.modeSwitch button { padding: .65rem .9rem; border-radius: 7px; min-height: 44px; color: #526980; }
+.modeSwitch button[aria-pressed="true"] { background: #eaf1ff; color: #245ac1; font-weight: 600; }
+.composer label { display: block; margin-bottom: .5rem; }
+.composer textarea { resize: vertical; min-height: 130px; }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin: .8rem 0; }
+.secondaryActions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.secondaryActions button, .source button { min-height: 44px; color: #245ac1; text-decoration: underline; text-underline-offset: 4px; }
+.lab button:disabled { cursor: not-allowed; opacity: .5; }
+.error { background: #fff1ed; border: 1px solid #e5b6a8; color: #7a3324; padding: 1rem; border-radius: 10px; margin: 1rem 0; }
+.processing { display: flex; align-items: center; gap: .6rem; background: #edf4fc; padding: 1rem; margin: 1rem 0; font-size: .9rem; }
+.evidence { display: block; text-align: left; color: #245ac1; font-size: .85rem; line-height: 1.6; padding: .65rem 0; overflow-wrap: anywhere; }
+.source { background: #fff; overflow-wrap: anywhere; }
+.source p { white-space: pre-wrap; }
+.source mark { background: #fff0ad; color: #172d48; }
+.report { margin-top: 2rem; padding: 1.5rem; background: white; border: 1px solid #dce5ef; border-radius: 16px; }
+.reportCriteria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0; gap: 1.5rem; }
+.reportCriteria article { min-width: 0; }
+.reportCriteria article > div { margin-top: 1rem; border-top: 1px solid #dce5ef; padding-top: .8rem; }
+.report small, .claims small { color: #526980; line-height: 1.6; }
+.claims { border-top: 1px solid #dce5ef; padding: 1rem 0; }
+.claims article { margin: 1rem 0; }
+.claims article > strong { font-size: .85rem; color: #226c68; }
+.report ul { list-style: disc; padding-left: 1.2rem; }
+@media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } .materials { grid-template-columns: 1fr 1fr; } .source { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .fields, .materials, .reportCriteria { grid-template-columns: 1fr; } .setup { padding: 1.1rem; } .conversation { padding: .8rem; } .messages { max-height: 470px; } .message, .student { max-width: 100%; } .toolbar > span { font-size: .85rem; } .report { padding: 1rem; } }
+
+
+.upload label { display: block; margin: 1rem 0 .5rem; font-size: .9rem; }
+.upload input { width: 100%; min-width: 0; font-size: .85rem; margin-bottom: 1rem; }
+.upload article { padding: 1rem 0; border-top: 1px solid #dce5ef; overflow-wrap: anywhere; }
+.upload article button { color: #245ac1; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.setupSwitch {display:flex;gap:5px;padding:5px;background:#e9eef8;border-radius:10px;width:fit-content;margin-bottom:22px;}
+.setupSwitch button {padding:10px 20px;min-height:44px;border-radius:7px;color:#526980;font-size:14px;}
+.setupSwitch button[aria-pressed="true"] {background:#fff;color:#315ee8;font-weight:600;}
+.contract {padding:16px 20px;margin-bottom:20px;border:1px solid #dce5ef;background:#fff;border-radius:12px;font-size:14px;}
+.contract summary {cursor:pointer;color:#315ee8;font-weight:550;}
+.contract p {margin-top:10px;color:#526980;}
+.worksheet {margin:12px 0;border:1px solid #dce5ef;border-radius:10px;padding:12px 16px;background:#f7faff;}
+.worksheet>summary,.worksheet>div>button {min-height:40px;color:#315ee8;font-size:13px;cursor:pointer;}
+.worksheet>summary {line-height:40px;}
+.worksheet>summary[aria-disabled="true"] {opacity:.5;cursor:not-allowed;}
+.worksheet label {display:grid;gap:8px;margin-top:12px;font-size:13px;}
+.worksheet label textarea {min-height:80px;margin:0;}

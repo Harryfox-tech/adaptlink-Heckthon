@@ -1,0 +1,68 @@
+.career-card {
+  --card-ink: #192c43;
+  --card-muted: #506780;
+  --card-blue: #315ee8;
+  --card-line: #dfe6ef;
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--card-ink);
+  overflow-wrap: anywhere;
+}
+.career-card-header {
+  padding: clamp(22px, 6cqi, 50px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 5cqi, 36px);
+  color: #f7faff;
+  background: radial-gradient(ellipse at 115% -40%, #5078ed 0, transparent 62%), #172d50;
+  border-bottom: 4px solid var(--card-blue);
+}
+.career-card-avatar {
+  width: clamp(54px, 14cqi, 100px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #e7eeff;
+  color: #2445a4;
+  border-radius: 24%;
+  font-size: clamp(19px, 4cqi, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.career-card-header h2 {
+  font-size: clamp(23px, 6cqi, 48px);
+  letter-spacing: -.035em;
+  line-height: 1.13;
+  font-weight: 700;
+  color: inherit;
+}
+.career-card-target { margin-top: 7px; color: #e7eeff; font-weight: 500; }
+.career-card-education { display: flex; gap: 7px; align-items: center; margin-top: 10px; font-size: .875rem; color: #d4e1fb; }
+.career-card-education svg { flex-shrink: 0; }
+.career-card-body { padding: clamp(20px, 6cqi, 42px); display: grid; gap: 28px; }
+.career-card-body h3, .career-card-body h4 { font-weight: 650; }
+.career-card-body h3 { margin-bottom: 9px; }
+.career-card-body p { color: var(--card-muted); line-height: 1.75; font-size: .9rem; white-space: pre-wrap; }
+.career-card-skills { display: flex; flex-wrap: wrap; gap: 7px; }
+.career-card-skills li { padding: 4px 10px; background: #edf2ff; color: #2143a4; border-radius: 7px; font-size: .8rem; }
+.career-card-projects article { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: start; justify-content: space-between; border-top: 1px solid var(--card-line); padding: 14px 0; }
+.career-card-projects article:last-child { padding-bottom: 0; }
+.career-card-projects article div { flex: 1 1 240px; }
+.career-card-projects a { min-height: 34px; display: inline-flex; align-items: center; gap: 4px; color: #2445a4; font-size: .85rem; font-weight: 650; text-underline-offset: 3px; }
+.career-card-projects a:hover { text-decoration: underline; }
+.career-card-projects a:focus-visible { outline: 2px solid var(--card-blue); outline-offset: 3px; }
+
+.career-card-editor { display: grid; gap: 20px; align-items: start; }
+.career-card-editor form { min-width: 0; }
+.career-card-editor [role="status"], .career-card-editor [role="alert"] { margin-top: 14px; }
+.career-card-editor .career-card-toggle { display: flex; align-items: start; gap: 10px; line-height: 1.6; }
+.career-card-toggle input { accent-color: #315ee8; margin-top: 5px; flex-shrink: 0; }
+.career-card-project-fields { border-top: 1px solid #dfe6ef; margin-top: 12px; padding-top: 12px; }
+.career-card-project-fields .student-text-link { justify-self: end; }
+@media (min-width: 1200px) {
+  .career-card-editor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
